@@ -17,3 +17,15 @@ export interface CreatePostInput {
   excerpt?: string;
   category?: string;
 }
+
+// 用户（不含密码）
+export interface User {
+  id: number;
+  username: string;
+  created_at: string;
+}
+
+// 数据库中的用户（含密码哈希，仅内部使用）
+export interface UserRow extends User {
+  password_hash: string;
+}

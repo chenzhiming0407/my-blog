@@ -14,6 +14,16 @@ const db = new Database(dbPath);
 // 开启 WAL 模式，提升并发读写性能
 db.pragma("journal_mode = WAL");
 
+// 建表：用户表
+db.exec(`
+  CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now', 'localtime'))
+  )
+`);
+
 // 建表：文章表
 db.exec(`
   CREATE TABLE IF NOT EXISTS posts (

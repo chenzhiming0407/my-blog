@@ -1,9 +1,19 @@
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth";
 import type { Post, CreatePostInput } from "@/lib/types";
 
-// POST /api/posts/create — 创建新文章
+// POST /api/posts/create — 创建新文章（需登录）
 export async function POST(request: Request) {
+  // 登录校验
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json(
+      { success: false, error: "请先登录" },
+      { status: 401 }
+    );
+  }
+
   let body: CreatePostInput;
   try {
     body = await request.json();
