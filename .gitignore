@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local database (generated at runtime)
+/data/
+
+# local startup script
+/start-dev.bat
