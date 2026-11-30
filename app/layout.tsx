@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import AuthNav from "@/components/AuthNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,10 +18,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-xl font-semibold tracking-tight">
               我的技术博客
             </Link>
-            <nav className="text-sm text-zinc-500">
+            <nav className="flex items-center gap-5 text-sm text-zinc-500">
               <Link href="/" className="hover:text-zinc-900">
                 文章
               </Link>
+              <Suspense fallback={<span className="text-zinc-400">...</span>}>
+                <AuthNav />
+              </Suspense>
             </nav>
           </div>
         </header>
