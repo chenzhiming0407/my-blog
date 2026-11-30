@@ -74,7 +74,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone <your-repo-url> && cd my-blog
+git clone https://github.com/chenzhiming0407/my-blog.git && cd my-blog
 
 # 2. 安装依赖
 npm install
