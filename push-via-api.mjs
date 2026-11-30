@@ -65,6 +65,17 @@ try {
   process.exit(1);
 }
 
+// GitHub 不允许对完全空的仓库创建 blob/tree/commit，先放一个占位文件初始化
+if (repo.size === 0) {
+  console.log("仓库为空，先用 Contents API 初始化...");
+  api(`/repos/${OWNER}/${REPO}/contents/.gitkeep`, "PUT", {
+    message: "chore: initialize repository",
+    content: Buffer.from("").toString("base64"),
+    branch: "main",
+  });
+  console.log("仓库已初始化");
+}
+
 console.log("\n=== 读取本地提交历史 ===");
 const commits = git(["rev-list", "--reverse", "HEAD"]).trim().split("\n").filter(Boolean);
 console.log(`本地共 ${commits.length} 条提交`);
