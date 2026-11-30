@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import MarkdownView from "@/components/MarkdownView";
 import type { Post } from "@/lib/types";
 
 export default function AdminClient({
@@ -19,6 +20,7 @@ export default function AdminClient({
   const [category, setCategory] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
@@ -108,15 +110,43 @@ export default function AdminClient({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-zinc-700">内容</label>
-            <textarea
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              rows={6}
-              className="mt-1 w-full rounded-lg border border-zinc-300 px-4 py-2.5 outline-none focus:border-zinc-900"
-              placeholder="写点什么...（空行分段）"
-              required
-            />
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-zinc-700">内容</label>
+              <div className="flex gap-1 rounded-lg bg-zinc-100 p-1">
+                <button
+                  type="button"
+                  onClick={() => setShowPreview(false)}
+                  className={`rounded px-3 py-1 text-xs ${!showPreview ? "bg-white shadow-sm" : "text-zinc-500"}`}
+                >
+                  编辑
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPreview(true)}
+                  className={`rounded px-3 py-1 text-xs ${showPreview ? "bg-white shadow-sm" : "text-zinc-500"}`}
+                >
+                  预览
+                </button>
+              </div>
+            </div>
+            {showPreview ? (
+              <div className="mt-1 min-h-[150px] rounded-lg border border-zinc-300 bg-white px-4 py-3">
+                {content ? (
+                  <MarkdownView content={content} />
+                ) : (
+                  <p className="text-zinc-400">输入内容后这里显示预览</p>
+                )}
+              </div>
+            ) : (
+              <textarea
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                rows={6}
+                className="mt-1 w-full rounded-lg border border-zinc-300 px-4 py-2.5 outline-none focus:border-zinc-900"
+                placeholder="支持 Markdown：# 标题、**粗体**、- 列表、`代码`..."
+                required
+              />
+            )}
           </div>
 
           {message && <p className="text-sm text-blue-600">{message}</p>}

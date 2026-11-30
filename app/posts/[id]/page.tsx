@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import db from "@/lib/db";
+import MarkdownView from "@/components/MarkdownView";
 import type { Post } from "@/lib/types";
 
 export default async function PostPage({
@@ -22,9 +23,6 @@ export default async function PostPage({
   }
 
   const post = db.prepare("SELECT * FROM posts WHERE id = ?").get(id) as Post;
-
-  // 简单按换行拆分段落
-  const paragraphs = post.content.split(/\n+/).filter(Boolean);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
@@ -52,10 +50,8 @@ export default async function PostPage({
           </p>
         )}
 
-        <div className="mt-10 space-y-5 text-base leading-8 text-zinc-700">
-          {paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+        <div className="mt-10 text-base text-zinc-700">
+          <MarkdownView content={post.content} />
         </div>
       </article>
     </div>
